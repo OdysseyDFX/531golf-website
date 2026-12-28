@@ -1,0 +1,207 @@
+.games-guide {
+  padding-top: 55px;
+  padding-bottom: 90px;
+  scroll-margin-top: 20px;
+}
+
+.guide-intro {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr;
+  gap: 70px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+
+.guide-intro .eyebrow {
+  margin-bottom: 18px;
+}
+
+.guide-intro .lede {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.guide-card {
+  min-width: 0;
+  padding: 32px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-card.supported {
+  background: linear-gradient(145deg, #f8fbf8 0%, #eef6ef 100%);
+}
+
+.game-kicker {
+  display: inline-block;
+  color: #527160;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+}
+
+.guide-card h3 {
+  font-size: 25px;
+  letter-spacing: -0.8px;
+  margin: 10px 0 14px;
+}
+
+.guide-card > p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.guide-card strong {
+  color: var(--ink);
+}
+
+.score-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 300px;
+  margin: 22px 0;
+  border: 1px solid #cddcd1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.score-strip b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 10px;
+  font: 700 29px/1 Manrope, sans-serif;
+}
+
+.score-strip b:not(:last-child) {
+  border-right: 1px solid #cddcd1;
+}
+
+.score-strip small {
+  margin-top: 7px;
+  color: var(--muted);
+  font: 700 9px/1.2 'DM Sans', sans-serif;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.guide-card .rule-note {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.guide-choice {
+  display: grid;
+  grid-template-columns: 0.7fr 1.5fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 22px;
+  padding: 23px 28px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 10px;
+}
+
+.guide-choice strong {
+  font: 700 18px/1.4 Manrope, sans-serif;
+}
+
+.guide-choice p {
+  color: #c9dad0;
+  font-size: 14px;
+}
+
+.threeball-faq {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr;
+  gap: 70px;
+  padding-top: 70px;
+  padding-bottom: 80px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+
+.threeball-faq h2 {
+  max-width: 430px;
+  font-size: 36px;
+}
+
+.threeball-faq .faq-intro {
+  max-width: 380px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.threeball-faq details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.threeball-faq details p {
+  font-size: 16px;
+}
+
+@media (max-width: 1000px) {
+  .guide-intro {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 760px) {
+  .tabs button {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+
+  .games-guide {
+    padding-top: 48px;
+    padding-bottom: 55px;
+  }
+
+  .guide-intro,
+  .guide-grid,
+  .guide-choice,
+  .threeball-faq {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-intro {
+    gap: 18px;
+  }
+
+  .guide-intro .lede {
+    font-size: 16px;
+  }
+
+  .guide-card {
+    padding: 25px 22px;
+  }
+
+  .guide-choice {
+    gap: 7px;
+    padding: 22px;
+  }
+
+  .threeball-faq {
+    gap: 24px;
+    padding-top: 48px;
+    padding-bottom: 55px;
+  }
+
+  .threeball-faq h2 {
+    font-size: 31px;
+  }
+}

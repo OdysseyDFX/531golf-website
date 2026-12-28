@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://531golf.com/sitemap.xml

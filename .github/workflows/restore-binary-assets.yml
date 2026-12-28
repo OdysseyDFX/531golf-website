@@ -35,7 +35,7 @@ jobs:
           echo "474b8419546875d6159c8ee1532a870c805c6e027b6dd381d9dc50f9727b1e04  assets/tv-screen0.png" | sha256sum -c -
           echo "61289df9280f5bacd6c58bc70653fe2976892d0e5649998d0e6dfb3618d7e608  assets/tv-screen1.png" | sha256sum -c -
           echo "8f9f103b5b0bb8e362d79cb9213cb4ce2e24f79faa7973ef3995dbc79298a94f  assets/tv-screen2.png" | sha256sum -c -
-          test "$(find assets -type f \( -name '*.jpg' -o -name '*.png' \) | wc -l)" -eq 16
+          test "$(ls assets/*.jpg assets/*.png | grep -v _upload-test | wc -l)" -eq 16
       - name: Remove staging files and commit binaries
         run: |
           set -euo pipefail

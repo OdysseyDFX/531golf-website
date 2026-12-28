@@ -1,5 +1,7 @@
 name: Restore binary assets
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write

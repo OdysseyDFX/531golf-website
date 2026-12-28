@@ -19,25 +19,22 @@ jobs:
             base=$(basename "$f" .b64)
             base64 -d "$f" > "assets/$base"
           done
-          cat > /tmp/expected.sha256 << 'EOF'
-ffc805cbacb11af5d79b91262f88d7f336d86705a93feca20f793f14dac06875  assets/golf-icon.jpg
-2f10c39b351a9bff70b353b7ae8c0476d5933c3d9740d5188c645e44fb1789de  assets/golf-screen0.jpg
-b69df1d1c01c763a78a72140274590532cfeb61f8d2728e73c624b7661f16985  assets/golf-screen1.jpg
-0fb21ba6466b9c35e59a95c91feb0326f4f18113431eddfec7167b047e2c4360  assets/golf-screen2.jpg
-f751c869cb0f9b901178946ee3e01ac2a5fd64ba177b807486afa19679d29d02  assets/season-icon.jpg
-26a813f34383c5122b32b23626400cc746f8d2df33e712ba7db351896d1ebb60  assets/season-screen0.jpg
-c9edce97a2030fc041e8e215b31a1283983afe29c1cacf4aef8187e003f6e1d5  assets/season-screen1.jpg
-f71ca8695a0d7b8c652e751d28abe016eea9f215e8f9218a21b9ddcd255eb00c  assets/season-screen2.jpg
-5602081074ca4a772610564008b58875fac1305c30dc52bd05b295cd2868f781  assets/shots-icon.jpg
-31ee5d28599e8d25050d51dda10210cb63e5c72a89473ac400f6d193e21da908  assets/shots-screen0.jpg
-8120cd54b7d793a3e4aed61da833b5c0aceda4a46fe0ddffe34d1a183659ae2b  assets/shots-screen1.jpg
-07b8c6e97343952f65ac41337d249d3f1efcaa87c0991a394f271c0d663be280  assets/shots-screen2.jpg
-6f6141235984640e5bb95bf40483e62637e3475d19ae4554f55c29d30bb622c8  assets/tv-icon.jpg
-474b8419546875d6159c8ee1532a870c805c6e027b6dd381d9dc50f9727b1e04  assets/tv-screen0.png
-61289df9280f5bacd6c58bc70653fe2976892d0e5649998d0e6dfb3618d7e608  assets/tv-screen1.png
-8f9f103b5b0bb8e362d79cb9213cb4ce2e24f79faa7973ef3995dbc79298a94f  assets/tv-screen2.png
-EOF
-          sha256sum -c /tmp/expected.sha256
+          echo "ffc805cbacb11af5d79b91262f88d7f336d86705a93feca20f793f14dac06875  assets/golf-icon.jpg" | sha256sum -c -
+          echo "2f10c39b351a9bff70b353b7ae8c0476d5933c3d9740d5188c645e44fb1789de  assets/golf-screen0.jpg" | sha256sum -c -
+          echo "b69df1d1c01c763a78a72140274590532cfeb61f8d2728e73c624b7661f16985  assets/golf-screen1.jpg" | sha256sum -c -
+          echo "0fb21ba6466b9c35e59a95c91feb0326f4f18113431eddfec7167b047e2c4360  assets/golf-screen2.jpg" | sha256sum -c -
+          echo "f751c869cb0f9b901178946ee3e01ac2a5fd64ba177b807486afa19679d29d02  assets/season-icon.jpg" | sha256sum -c -
+          echo "26a813f34383c5122b32b23626400cc746f8d2df33e712ba7db351896d1ebb60  assets/season-screen0.jpg" | sha256sum -c -
+          echo "c9edce97a2030fc041e8e215b31a1283983afe29c1cacf4aef8187e003f6e1d5  assets/season-screen1.jpg" | sha256sum -c -
+          echo "f71ca8695a0d7b8c652e751d28abe016eea9f215e8f9218a21b9ddcd255eb00c  assets/season-screen2.jpg" | sha256sum -c -
+          echo "5602081074ca4a772610564008b58875fac1305c30dc52bd05b295cd2868f781  assets/shots-icon.jpg" | sha256sum -c -
+          echo "31ee5d28599e8d25050d51dda10210cb63e5c72a89473ac400f6d193e21da908  assets/shots-screen0.jpg" | sha256sum -c -
+          echo "8120cd54b7d793a3e4aed61da833b5c0aceda4a46fe0ddffe34d1a183659ae2b  assets/shots-screen1.jpg" | sha256sum -c -
+          echo "07b8c6e97343952f65ac41337d249d3f1efcaa87c0991a394f271c0d663be280  assets/shots-screen2.jpg" | sha256sum -c -
+          echo "6f6141235984640e5bb95bf40483e62637e3475d19ae4554f55c29d30bb622c8  assets/tv-icon.jpg" | sha256sum -c -
+          echo "474b8419546875d6159c8ee1532a870c805c6e027b6dd381d9dc50f9727b1e04  assets/tv-screen0.png" | sha256sum -c -
+          echo "61289df9280f5bacd6c58bc70653fe2976892d0e5649998d0e6dfb3618d7e608  assets/tv-screen1.png" | sha256sum -c -
+          echo "8f9f103b5b0bb8e362d79cb9213cb4ce2e24f79faa7973ef3995dbc79298a94f  assets/tv-screen2.png" | sha256sum -c -
           test "$(find assets -type f \( -name '*.jpg' -o -name '*.png' \) | wc -l)" -eq 16
       - name: Remove staging files and commit binaries
         run: |
@@ -57,7 +54,7 @@ EOF
         run: |
           set +e
           echo "Attempting to enable Pages"
-          gh api -X POST "repos/${{ github.repository }}/pages" -f "source[branch]=main" -f "source[path]=/" 
+          gh api -X POST "repos/${{ github.repository }}/pages" -f "source[branch]=main" -f "source[path]=/"
           echo "POST status: $?"
           gh api "repos/${{ github.repository }}/pages"
           echo "GET status: $?"
